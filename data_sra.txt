@@ -1,0 +1,13 @@
+#!/bin/bash
+
+mkdir -p sra_data && cd sra_data
+
+for sra in $(cat ../SRR_Acc_List.txt); do
+  echo ">> Descargando #sra"
+  prefetch "$sra" -o .
+  fasterq-dump --split-files "$sra"
+  gzip "${sra}_1.fastq" "${sra}_2.fastq"
+
+done
+
+
