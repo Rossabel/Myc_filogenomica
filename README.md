@@ -83,7 +83,7 @@ done
 
 ## Requisitos e instalación
 
-Los lenguajes de programción usados fueron: Bask (scrip base) y Phyton3
+Los lenguajes de programción usados fueron: Bash (script base) y Phyton3
 
 | Etapa | Herramientas externas |
 |---|---|
