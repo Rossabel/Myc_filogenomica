@@ -1,23 +1,40 @@
-# Myc_filogenomica: análisis genómico de *Mycobacterium tuberculosis*
+# Análisis filogenómico de *Mycobacterium tuberculosis*
 
-Pipeline bioinformático para el análisis filogenómico de genomas completos de *Mycobacterium tuberculosis* a partir de lecturas Illumina pareadas. Cubre desde el control de calidad de las lecturas hasta la reconstrucción de un árbol filogenómico de máxima verosimilitud.
+El trabajo muestra un pipeline bioinformático para el análisis filogenómico de genomas completos de *Mycobacterium tuberculosis* a partir de lecturas Illumina pareadas. Cubre desde el control de calidad de las lecturas hasta la reconstrucción de un árbol filogenómico de máxima verosimilitud para inferir las relaciones evolutivas entre los aislamientos.
 
 
 ---
 
 ## Contenido
 
-1. [Etapas del pipeline](#etapas-del-pipeline)
-2. [Datos](#datos)
-3. [Requisitos e instalación](#requisitos-e-instalación)
-4. [Estructura del repositorio](#estructura-del-repositorio)
-5. [Descripción de cada etapa](#descripción-de-cada-etapa)
-6. [Resultados](#resultados)
-7. [Referencias](#referencias)
+1. [Objetivo](#objetivos)
+2. [Flujo de trabajo](#flujo-de-trabajo)
+3. [Datos](#datos)
+4. [Requisitos e instalación](#requisitos-e-instalación)
+5. [Estructura del repositorio](#estructura-del-repositorio)
+6. [Descripción de cada etapa](#descripción-de-cada-etapa)
+7. [Resultados](#resultados)
+8. [Referencias](#referencias)
 
 ---
 
-## Etapas del pipeline
+## Objetivos
+
+Objetivo general:
+
+Implementar un pipeline bioinformático reproducible para el análisis filogenómico de genomas completos de Mycobacterium tuberculosis.
+
+Objetivos específicos:
+
+1. Evaluar la calidad de las lecturas crudas y filtrar adaptadores y bases de baja calidad.
+2. Alinear los genomas contra el genoma de referencia y evaluar la cobertura y profundidad.
+3. Identificar SNPs de cada genoma.
+4. Determinar el linaje y sublinaje de los genomas.
+5. Reconstruir un árbol filogenómico de máxima verosimilitud.
+
+---
+
+## Flujo de trabajo
 
 ```
 Lecturas crudas (FASTQ, SRA)
@@ -66,8 +83,9 @@ done
 
 ## Requisitos e instalación
 
+Los lenguajes de programción usados fueron: Bask (scrip base) y Phyton3
 
-| Etapa | Herramientas |
+| Etapa | Herramientas externas |
 |---|---|
 | Control de calidad | FastQC 0.13.0 · MultiQC 1.35 · Trimmomatic PE 0.39 
 | Mapeo | BWA-MEM 0.7.19 · SAMtools 1.25 · Picard MarkDuplicates 3.5.0 |
